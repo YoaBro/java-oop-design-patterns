@@ -43,56 +43,6 @@ Patterns demonstrated:
 
 Entry point: `CourseRegSys.Main`
 
-## Program Flow
-
-The following diagram summarizes the main execution flow of both mini-projects:
-
-```mermaid
-flowchart TB
-    START([Choose a project entry point])
-
-    subgraph FMS["Flight Management System"]
-        FLIGHT[Run FlightManagementSystem]
-        FLIGHT --> BUILD[Create airlines, sub-airlines, and flights]
-        BUILD --> TREE[Build and display airline hierarchy<br/>Composite Pattern]
-        TREE --> SELECT[Select a flight-search strategy]
-        SELECT --> SORT[Sort flights by price,<br/>departure time, or duration<br/>Strategy Pattern]
-        SORT --> SUBSCRIBE[Register passengers and employees<br/>as flight observers]
-        SUBSCRIBE --> CHANGE[Update flight time or price]
-        CHANGE --> NOTIFY[Notify registered observers<br/>Observer Pattern]
-        NOTIFY --> FEND([Demo complete])
-    end
-
-    subgraph CRS["Course Registration System"]
-        COURSE[Run CourseRegSys.Main]
-        COURSE --> MENU[Open main console menu]
-        MENU --> ACTION{Choose an action}
-        ACTION -->|Register| REGISTER[Create a Student, Lecturer, or Tutor<br/>UserRegisterFactory]
-        REGISTER --> ROLEMENU[Open role-specific menu<br/>MenuFactory]
-        ACTION -->|Login| LOGIN[Validate user ID and password]
-        LOGIN -->|Valid| ROLEMENU
-        LOGIN -->|Invalid| MENU
-
-        ROLEMENU --> ROLE{User role}
-        ROLE -->|Lecturer or Tutor| STAFF[Create or delete courses]
-        ROLE -->|Student| STUDENT[View, register for, or leave courses]
-        STUDENT --> SPACE{Seat available?}
-        SPACE -->|Yes| ENROLL[Enroll student]
-        SPACE -->|No| WAIT[Offer waiting-list registration]
-        ENROLL --> CANCEL{Enrollment cancelled later?}
-        CANCEL -->|Yes| ALERT[Notify waiting-list students<br/>Observer Pattern]
-        CANCEL -->|No| ROLEMENU
-        WAIT --> ROLEMENU
-        ALERT --> ROLEMENU
-        STAFF --> ROLEMENU
-        ROLEMENU -->|Logout| MENU
-        ACTION -->|Exit| CEND([Program ends])
-    end
-
-    START --> FLIGHT
-    START --> COURSE
-```
-
 ## OOP Principles Demonstrated
 
 - **Encapsulation:** classes keep their state in private fields and expose operations through methods.
