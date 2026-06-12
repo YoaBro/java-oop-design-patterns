@@ -1,0 +1,21 @@
+# Java build outputs
+bin/
+build/
+out/
+target/
+*.class
+
+# Eclipse
+.settings/
+.metadata/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local documents / submission files
+*.docx
+*.pdf
